@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="constuction_bill_Quantities_topmenu"
+        name="constuctionbillofQuantities"
+        sequence="1"
+    />
+    <menuitem
+        id="constuction_bill_Quantities_menu"
+        name="bill of Quantities"
+        sequence="10"
+        parent="constuction_bill_Quantities_topmenu"
+        action="action_construction_quantities"
+    />
+</odoo>

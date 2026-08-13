@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. TREE (LIST) VIEW -->
+    <record id="view_construction_quantities_tree" model="ir.ui.view">
+        <field name="name">construction.quantities.tree</field>
+        <field name="model">construction.quantities</field>
+        <field name="arch" type="xml">
+            <list string="Bill of Quantities">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="partner"/>
+                <field name="version"/>
+                <field name="total_cost" widget="monetary"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. FORM VIEW -->
+    <record id="view_construction_quantities_form" model="ir.ui.view">
+        <field name="name">construction.quantities.form</field>
+        <field name="model">construction.quantities</field>
+        <field name="arch" type="xml">
+            <form string="Bill of Quantities">
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft', 'approved']"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="partner"/>
+                        </group>
+                        <group>
+                            <field name="version"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="BoQ Lines" name="boq_lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="category"/>
+                                    <field name="item_name"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_cost"/>
+                                    <field name="subtotal" widget="monetary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. SEARCH VIEW -->
+    <record id="view_construction_quantities_search" model="ir.ui.view">
+        <field name="name">construction.quantities.search</field>
+        <field name="model">construction.quantities</field>
+        <field name="arch" type="xml">
+            <search string="Search Bill of Quantities">
+                <field name="name" string="BOQ Number"/>
+                <field name="project_id"/>
+                <field name="partner"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('state', '=', 'approved')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project" name="group_by_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 4. ACTION -->
+    <record id="action_construction_quantities" model="ir.actions.act_window">
+        <field name="name">Bill of Quantities</field>
+        <field name="res_model">construction.quantities</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_construction_quantities_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Bill of Quantities!
+            </p>
+        </field>
+    </record>
+</odoo>
